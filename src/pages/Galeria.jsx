@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { generarCertificado } from '../utils/generarCertificado';
+import { Link } from 'react-router-dom';
 
 export default function Galeria() {
   const [obras, setObras] = useState([]);
@@ -11,7 +12,7 @@ export default function Galeria() {
 
   // Cargar obras del servidor al montar el componente
   useEffect(() => {
-    fetch('http://localhost:4000/api/obras')
+    fetch('http://localhost:4000/obras')
       .then((res) => res.json())
       .then((data) => {
         setObras(data);
@@ -59,6 +60,7 @@ export default function Galeria() {
           style={{ padding: '10px', fontSize: '16px', borderRadius: '5px', border: '1px solid #ccc' }}
         >
           <option value="Todas">Todas las categorías</option>
+          <option value="Pintura">Pintura</option>
           <option value="Diseño">Diseño</option>
           <option value="Fotografía">Fotografía</option>
           <option value="Escritura">Escritura</option>
@@ -137,6 +139,24 @@ export default function Galeria() {
               >
                 Descargar Certificado PDF
               </button>
+              <Link
+                to={`/obras/${obraSeleccionada.folio}/similitud`}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  minWidth: '44px',
+                  minHeight: '44px',
+                  padding: '10px 15px',
+                  backgroundColor: '#0f766e',
+                  color: '#fff',
+                  textDecoration: 'none',
+                  borderRadius: '5px',
+                  fontWeight: 'bold',
+                }}
+              >
+                Comparar similitud
+              </Link>
 
               <button 
                 onClick={() => setObraSeleccionada(null)}
